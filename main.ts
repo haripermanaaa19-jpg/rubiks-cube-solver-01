@@ -11,8 +11,8 @@
 // back) — and keeps the shortest solution it finds.
 //
 // The search is budgeted by node count, never by the wall clock, so two runs
-// write identical bytes: axis 1 gets 20M nodes at maxLength 22, axes 2 and 3
-// get 15M each and only search for solutions strictly shorter than the best
+// write identical bytes: axis 1 gets 16M nodes at maxLength 22, axes 2 and 3
+// get 12M each and only search for solutions strictly shorter than the best
 // so far (their smaller maxLength prunes the search). If no axis finds a
 // solution, the fallback is the baseline's first-solution search, widening
 // the cap until one is found, so every instance is always answered.
@@ -29,7 +29,7 @@ const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Deterministic node budgets per axis (node counts, never the clock).
-const AXIS_BUDGETS = [20_000_000, 15_000_000, 15_000_000];
+const AXIS_BUDGETS = [16_000_000, 12_000_000, 12_000_000];
 const AXES = [
   ['U/D', IDENTITY],
   ['F/B as U/D', RX_M90],

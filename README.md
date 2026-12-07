@@ -10,7 +10,7 @@ A Node 22 Rubik's Cube solver for the make.fun bounty "Build the best Rubik's Cu
 
 The core is Herbert Kociemba's two-phase algorithm (`twophase.mjs`, `cube.mjs` — the kit's house baseline, derived from cubejs, MIT; see `NOTICE`). A two-phase solution depends on which faces are U and D, because the phase-1 subgroup is `<U, D, R2, F2, L2, B2>`. So `main.ts` solves each cube three times — once per axis (U/D, F/B as U/D, R/L as U/D; `rotate.mjs` turns the cube and maps the moves back) — and keeps the shortest solution.
 
-The search is budgeted by node count, never by the wall clock, so two runs write identical bytes: axis 1 gets 20M nodes at maxLength 22, axes 2 and 3 get 15M each and only search for solutions strictly shorter than the best so far. If no axis finds a solution, a fallback runs the baseline's first-solution search with a widening cap, so every instance is always answered.
+The search is budgeted by node count, never by the wall clock, so two runs write identical bytes: axis 1 gets 16M nodes at maxLength 22, axes 2 and 3 get 12M each and only search for solutions strictly shorter than the best so far. If no axis finds a solution, a fallback runs the baseline's first-solution search with a widening cap, so every instance is always answered.
 
 ## Results on the practice set
 
@@ -25,7 +25,7 @@ The search is budgeted by node count, never by the wall clock, so two runs write
 node main.ts
 ```
 
-The grader runs `node /bot/main.ts` with `/input` mounted read-only and `/output` writable; the whole set must finish within 60 seconds (this entry takes about 22 seconds on the practice set). Locally:
+The grader runs `node /bot/main.ts` with `/input` mounted read-only and `/output` writable; the whole set must finish within 60 seconds (this entry takes about 19 seconds on the practice set). Locally:
 
 ```sh
 mkdir -p out && MAKEFUN_INPUT_DIR=practice/input MAKEFUN_OUTPUT_DIR=out node main.ts
